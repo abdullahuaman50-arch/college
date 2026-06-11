@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Homepage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background: #1e1e2f;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .navbar nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 6px 10px;
+            transition: 0.3s;
+        }
+
+        .navbar nav a:hover {
+            background: white;
+            color: black;
+            border-radius: 5px;
+        }
+
+        .hero {
+            width: 100%;
+            min-height: 100vh;
+            background-image: url("college pic.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 50px 20px;
+        }
+
+        .heading {
+            margin-top: 20vh;
+            max-width: 600px;
+        }
+
+        .hero button {
+            font-size: 15px;
+            border-radius: 5px;
+            margin: 10px 10px 0 0;
+            padding: 8px 14px;
+            background-color: #1e1e2f;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background-color: beige;
+            color: black;
+        }
+
+        .about-section {
+            width: min(90%, 1200px);
+            margin: 80px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            width: 45%;
+            min-width: 280px;
+        }
+
+        .about-text h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .about-text button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #0b2d6b;
+            color: aliceblue;
+            border: none;
+            cursor: pointer;
+        }
+
+        .about-image {
+            width: 50%;
+            min-width: 280px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .program {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .program h6 {
+            color: #0b2d6b;
+        }
+
+        .logo {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            padding: 30px 20px;
+            text-align: center;
+           
+        }
+
+        .programs {
+            background-color: #1e1e2f;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .chose {
+            text-align: center;
+        }
+
+        .chosen {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .gallery {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .gallery h5 {
+            color: #0a2a66;
+            margin-bottom: 10px;
+        }
+
+        .gallery h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-images {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .cta {
+            background-color: #032b75;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-icon {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .cta-icon i {
+            font-size: 35px;
+            color: #032b75;
+        }
+
+        .cta-text {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .cta-text h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .cta-text p {
+            color: white;
+            margin: 0;
+        }
+
+        .cta-btn button {
+            padding: 15px 35px;
+            background-color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .cta-btn button:hover {
+            color: grey;
+        }
+
+        @media (max-width: 900px) {
+            .about-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-text,
+            .about-image {
+                width: 100%;
+            }
+
+            .logo,
+            .chosen {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .gallery-images {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .navbar nav {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 30px 15px;
+            }
+
+            .heading {
+                margin-top: 10vh;
+            }
+
+            .hero button {
+                width: 100%;
+                margin: 8px 0 0;
+            }
+
+            .about-text h2,
+            .gallery h2 {
+                font-size: 32px;
+            }
+
+            .logo,
+            .chosen,
+            .gallery-images {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta-btn button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--Navbar Start-->
+    <header class="navbar">
+        <div class="logo">My College</div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Courses</a>
+            <a href="#">Admission</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="heading">
+            <h1>Welcome to our School</h1>
+            <p>Best education for Future</p>
+            <p>Learn skills, grow your knowledge, and
+            build a bright <br> career with us.</p>
+            <h5>Joine our college and become part of a successful future.</h5>
+            <button>Discover More</button><button>Admission</button>
+        </div>
+    </div>
+
+    
+    <div class="about-section">
+        <div class="about-text">
+            <h5>ABOUT OUR SCHOOL</h5>
+            <h2>Excellence in Education</h2>
+            <p>
+                At bright future international school, we are committed tu providing
+            </p>
+            <p>   
+                quality education that empowers students to reach there full potential.
+            </p>
+            <p>   
+                Our experience teachers and modern facilities ensure a supportive learning
+            </p>
+            <button>READ MORE</button>
+        </div>
+        <div class="about-image">
+            <img src="college campus.webp" alt="">
+        </div>
+    </div>
+    <div class="program">
+        <h6>OUR ACADEMIC PROGRAMS</h6>
+        <h2>Programs We Offer</h2>
+    </div>
+    <div class="logo">
+        <div class="design-1">
+            <i class="fa-solid fa-book-open"></i>
+            <h5>Primary Education</h5>
+            <h6>
+                Building a strong Foundation <br>
+                for lifelong learning.
+            </h6>
+        </div>
+        <div class="design-2">
+            <i class="fa-solid fa-flask"></i>
+            <h5>Middle School</h5>
+            <h6>
+                Encouraging curiosity <br>
+                creativity, and critical thining.
+            </h6>
+        </div>
+        <div class="design-3">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h5>High School</h5>
+            <h6>
+                Preparing student for <br>
+                college and beyond.
+            </h6>    
+        </div>
+        <div class="design-4">
+            <i class="fa-solid fa-trophy"></i>
+            <h5>Extracurricular Activities</h5>
+            <h6>
+                Storts, arts, clubs, and more <br>
+                to explore passions.
+            </h6>
+        </div>
+
+    </div>
+    <div class="programs">
+    <div class="chose">
+        <h6>WHY CHOSE US</h6>
+        <h3>Nurturing Growth, Encouraging Success</h3>
+    </div>    
+        <div class="chosen">
+        <div class="chose-1">
+            <h4>Experienced Faculty</h4>
+            <p>
+                Dedicated teachers <br>
+                committed to studend <br>
+                success.
+            </p>
+        </div>
+        <div class="chose-2">
+            <h4>Modern Faclities</h4>
+            <p>
+                Smart classrooms, labs <br>
+                libaray, and sports <br>
+                facilities.
+            </p>
+        </div>
+        <div class="chose-3">
+            <h4>Holistic Development</h4>
+            <p>
+                Focus on academics, <br>
+                character building, and <br>
+                leadership.
+            </p>
+        </div>
+        <div class="chose-4">
+            <h4>Safe Environment</h4>
+            <p>
+                Ensuring a secure and <br>
+                supportive campus for <br>
+                every student.
+            </p>
+            </div>
+        </div>
+    </div> 
+    
+    <div class="gallery">
+        <h5>OUR GALLERY</h5>
+        <h2>Campus Life</h2>
+        
+        <div class="gallery-images">
+            <div class="galery-item">
+                <img src="pic1.avif" alt="">
+            </div>
+            <div class="galery-item">
+                <img src="pic1.avif" alt="">
+            </div>
+            <div class="gallery-item">
+                <img src="pic1.avif" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <div class="cta-icon">
+            <i class="fa-solid fa-location-arrow"></i>
+        </div>
+
+        <div class="cta-text">
+            <h2>Ready To Shape Your Future?</h2>
+            <p>
+                Joine Bright Future International School and enbark on a journey of <br>
+                learning, growth, and success.
+            </p>    
+        </div>
+
+        <div class="cta-btn">
+            <button>APPLY NOW</button>
+        </div>
+    </div>
+
+</body>
+</html>
